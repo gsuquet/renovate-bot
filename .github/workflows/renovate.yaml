@@ -28,7 +28,7 @@ env:
 
 jobs:
   renovate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Get application token
         id: get_token
