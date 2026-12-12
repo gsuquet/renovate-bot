@@ -7,8 +7,8 @@
     {
       "customType": "regex",
       "description": "Update _VERSION variables in shell scripts",
-      "fileMatch": [
-        "\\.sh$"
+      "managerFilePatterns": [
+        "/\\.sh$/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>.+?)(?: (?:packageName|lookupName)=(?<packageName>.+?))?(?: versioning=(?<versioning>[a-z-]+?))?\\s[A-Z_]+?_VERSION=(?<currentValue>.+?)\\s"
@@ -17,8 +17,8 @@
     {
       "customType": "regex",
       "description": "Update `version:` and `_VERSION:` variables in yml and yaml files",
-      "fileMatch": [
-        "\\.ya?ml$"
+      "managerFilePatterns": [
+        "/\\.ya?ml$/"
       ],
       "matchStrings": [
         "\\s+(?:[a-z]-)?version: (?<currentValue>.+?) # renovate: datasource=(?<datasource>.+?) depName=(?<depName>.+?)(?: (?:packageName|lookupName)=(?<packageName>.+?))?(?: versioning=(?<versioning>.+?))?\\s",
@@ -31,7 +31,7 @@
     "config:best-practices",
     "customManagers:githubActionsVersions",
     "helpers:pinGitHubActionDigestsToSemver",
-    "npm:unpublishSafe",
+    "security:minimumReleaseAgeNpm",
     ":combinePatchMinorReleases",
     ":enablePreCommit",
     ":maintainLockFilesWeekly",
